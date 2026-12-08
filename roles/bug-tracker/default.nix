@@ -6,6 +6,12 @@ let
   anubisPort = 8045;
   anubisMetricsPort = 8046;
 
+  # NixOS 26.05 ships an outdated Anubis, so use the package from nixos-unstable.
+  anubis = pkgs.callPackage (builtins.fetchurl {
+    url = "https://raw.githubusercontent.com/NixOS/nixpkgs/d78a45d6a04f619daa45e313d3697eec078ff7f6/pkgs/by-name/an/anubis/package.nix";
+    sha256 = "18b0didrcaapi7qq8sn397qdwgr70j47n52b6ffp1ll9adg5r3bc";
+  }) { };
+
   ruby = pkgs.mkRuby {
     version = pkgs.mkRubyVersion "3" "4" "13" "";
     hash = "sha256-0NO/PdjCJKPDt+zYFqDxssvPT4e1r8vb6R0/7xd/NRo=";
@@ -114,6 +120,8 @@ in {
     # Restart in case Redmine was killed due to reaching the memory limit.
     systemd.services.redmine.serviceConfig.Restart = "always";
     systemd.services.redmine.serviceConfig.RestartSec = 10;
+
+    systemd.services.anubis-redmine.serviceConfig.ExecStart = lib.mkForce (lib.getExe anubis);
 
     services.anubis.instances.redmine = {
       settings = {

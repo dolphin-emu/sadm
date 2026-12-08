@@ -136,6 +136,7 @@ in {
           # Pathological bots to deny
           - import: (data)/bots/_deny-pathological.yaml
           - import: (data)/bots/aggressive-brazilian-scrapers.yaml
+          - import: (data)/common/domain-fronting.yaml
 
           # Blocks all AI/LLM bots used for training or unknown/undocumented purposes.
           # Permits user agents with explicitly documented non-training use, and published IP allowlists.
@@ -143,6 +144,9 @@ in {
 
           # Search engine crawlers to allow
           - import: (data)/crawlers/_allow-good.yaml
+          - import: (data)/clients/x-firefox-ai.yaml
+
+          - import: (data)/crawlers/xai.yaml
 
           # Allow common "keeping the internet working" routes (well-known, favicon, robots.txt)
           - import: (data)/common/keep-internet-working.yaml
